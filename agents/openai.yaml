@@ -1,0 +1,7 @@
+interface:
+  display_name: "科研立项挖掘与对标增强"
+  short_description: "把已有成果、Demo、软件原型或立项书草稿转成科研题目、立项报告、行业/开源对标和结题倒推清单。"
+  brand_color: "#2563EB"
+  default_prompt: "请使用 research-project-proposal skill。根据我提供的成果或立项书，按需执行：挖掘科研题目、审查立项书、补强行业对标、生成立项书草稿或结题倒推。"
+policy:
+  allow_implicit_invocation: true
