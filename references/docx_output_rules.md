@@ -1,0 +1,70 @@
+# 研发项目立项书 DOCX 输出规则
+
+本文件用于所有需要生成《研发项目立项书》的任务。目标是交付可编辑、可继续在 Word/OA 流转的 `.docx`，而不是只给 Markdown 文本。
+
+## 1. 默认交付物
+
+正式成稿默认交付：
+
+- `.docx`：《研发项目立项书》；
+- 可选 `.md`：同内容过程稿，便于用户预览和继续修改。
+
+若用户只要求“给我段落”或“先帮我想内容”，可以只在对话中输出；一旦用户要求“生成立项书/立项书草稿/按模板写”，默认应落盘 `.docx`。
+
+## 2. 模板与资源
+
+优先使用 `assets/rd_project_proposal_template.docx` 作为 Word 模板。该模板由公司管理办法附件中的《研发项目立项书》格式转换而来。
+
+若模板文件不可用，可按 `references/rd_project_proposal_format.md` 重建同名章节和表格，但须明确说明未使用原模板。
+
+可用辅助脚本：
+
+```powershell
+python scripts/fill_rd_project_proposal.py --data proposal.json --output 研发项目立项书_项目简称.docx
+```
+
+`proposal.json` 只写用户已经提供或可根据材料稳健代拟的字段。常用键包括：
+
+- `project_name`、`applicant_unit`、`project_leader`、`date_range`
+- `project_category`、`research_mode`、`partner_unit`、`technical_field`
+- `tech_economic_goal`、`achievement_form`
+- `background`、`main_content`、`goals_outputs`
+- `overview_basic`、`feasibility_background`、`state_of_art`、`necessity`、`feasibility`
+- `rd_targets`、`detailed_content`、`technical_route`、`key_technologies`
+- `benefit_analysis`、`application_prospect`、`business_value`、`conclusion`
+
+缺失字段不要写入 JSON；脚本会保持模板对应位置为空。
+
+## 3. 空字段处理
+
+模板中的人员、经费、进度、审批意见等字段，用户未提供时保持空白，不写“待填”“待定”“无”来占位，除非用户明确要求用占位符。
+
+对话回复中用“待补充信息”列出缺口即可。
+
+## 4. DOCX 质量要求
+
+- 使用真实 Word 段落、标题和表格，不用截图替代表格。
+- 表格内容要可编辑，不能把表格整页转成图片。
+- 不要在正文中保留 AI 工作说明、提示词、内部检查清单、脚本路径或“本 skill”字样。
+- 若涉及公式或符号，必须使用 Word 可编辑公式或普通可编辑文本；不得用公式图片，不得把 `B_{s,t}` 这类符号写成代码样式。
+- 不编造项目负责人、项目组成员、经费、起止时间、应用单位、论文专利状态。
+
+## 5. 视觉 QA
+
+生成 `.docx` 后尽量按 documents skill 规则执行渲染检查：
+
+1. 将 DOCX 渲染为 PNG 或 PDF；
+2. 检查标题、表格、长段落、分页是否明显错乱；
+3. 若渲染工具不可用，至少用 `python-docx`/OOXML 结构检查确认文档可打开、表格存在、关键字段已写入。
+
+若没有完成视觉渲染 QA，最终回复中说明“已做结构检查，未做视觉渲染 QA”。
+
+## 6. 文件命名
+
+建议输出到用户当前项目或指定目录：
+
+```text
+研发项目立项书_{项目名称或短题}_{YYYYMMDDHHmmss}.docx
+```
+
+文件名去掉 Windows 非法字符，过长时截断。若用户指定路径或文件名，从其指定。
