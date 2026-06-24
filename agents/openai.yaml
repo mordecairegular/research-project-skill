@@ -1,7 +1,7 @@
 interface:
   display_name: "研发项目立项书"
-  short_description: "按公司模板生成研发项目立项书 DOCX。"
+  short_description: "生成、审查和优化公司研发项目立项书。"
   brand_color: "#2563EB"
-  default_prompt: "请使用 $research-project-proposal，根据我提供的项目材料生成公司《研发项目立项书》DOCX。"
+  default_prompt: "请使用 $research-project-proposal，根据我提供的项目材料审查或生成公司《研发项目立项书》DOCX。"
 policy:
   allow_implicit_invocation: true

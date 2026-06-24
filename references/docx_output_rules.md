@@ -21,6 +21,7 @@
 
 ```powershell
 python scripts/fill_rd_project_proposal.py --data proposal.json --output 研发项目立项书_项目简称.docx
+python scripts/check_proposal_text.py --data proposal.json
 ```
 
 `proposal.json` 只写用户已经提供或可根据材料稳健代拟的字段。常用键包括：
@@ -35,11 +36,15 @@ python scripts/fill_rd_project_proposal.py --data proposal.json --output 研发�
 
 缺失字段不要写入 JSON；脚本会保持模板对应位置为空。
 
+`check_proposal_text.py` 只做正文质量和模板安全检查，包括字段长度、重复、夸大词、功能清单化、审批字段误填和人工确认提示。该脚本不检查预算平衡、高新认定、费用科目、辅助账、领料单或研发费用归集。
+
 ## 3. 空字段处理
 
 模板中的人员、经费、进度、审批意见等字段，用户未提供时保持空白，不写“待填”“待定”“无”来占位，除非用户明确要求用占位符。
 
 对话回复中用“待补充信息”列出缺口即可。
+
+预算、高新认定、研发费用归集、辅助账、财务口径等由用户人工确认。本 Skill 只能转写用户已确认的字段或保持空白，不给金额建议、预算科目建议、高新口径判断或费用归集判断。
 
 ## 4. DOCX 质量要求
 
